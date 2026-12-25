@@ -11,13 +11,16 @@ export interface PriceHistoryRecord {
   recordedAt: Date | null;
 }
 
+// A price not re-checked within this window is no longer shown as verified.
+const STALE_AFTER_MS = 45 * 24 * 60 * 60 * 1000;
+
 function toPriceInfo(p: typeof prices.$inferSelect): PriceInfo {
   return {
     min: p.priceMin,
     max: p.priceMax,
     source: p.source,
     sourceUrl: p.sourceUrl,
-    isVerified: p.isVerified ?? true,
+    isVerified: (p.isVerified ?? true) && !!p.updatedAt && Date.now() - p.updatedAt.getTime() < STALE_AFTER_MS,
   };
 }
 

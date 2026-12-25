@@ -79,3 +79,12 @@ export function resolveSlug(name: string): string | null {
   const normalized = normalizeOperatorName(name);
   return SLUG_MAP[normalized] ?? null;
 }
+
+export const MIN_PLAUSIBLE_PRICE = 3; // TL/kWh
+export const MAX_PLAUSIBLE_PRICE = 40; // TL/kWh
+
+export function isPlausiblePrice(min: number, max: number | null): boolean {
+  if (!Number.isFinite(min) || min < MIN_PLAUSIBLE_PRICE || min > MAX_PLAUSIBLE_PRICE) return false;
+  if (max !== null && (max < min || max > MAX_PLAUSIBLE_PRICE)) return false;
+  return true;
+}
