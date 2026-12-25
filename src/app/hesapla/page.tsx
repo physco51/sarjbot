@@ -8,165 +8,169 @@ const VEHICLES: {
   wltpKm: number; dcChargeMin: number | null; dcChargeRange: string;
   heatPump: boolean; batteryType: string; warranty: string; cd: number;
 }[] = [
+  // Togg disindaki degerler: ev-database.org (Avrupa surumleri), Aralik 2026
   // Tesla
-  { name: "Tesla Model 3 SR+", batteryKWh: 60, effWh: 145, maxAC: 11, maxDC: 170, wltpKm: 410, dcChargeMin: 25, dcChargeRange: "10-80%", heatPump: true, batteryType: "LFP", warranty: "8 yil / 160.000 km", cd: 0.23 },
-  { name: "Tesla Model 3 LR", batteryKWh: 75, effWh: 150, maxAC: 11, maxDC: 250, wltpKm: 510, dcChargeMin: 25, dcChargeRange: "10-80%", heatPump: true, batteryType: "NCA", warranty: "8 yil / 192.000 km", cd: 0.23 },
-  { name: "Tesla Model 3 Performance", batteryKWh: 75, effWh: 160, maxAC: 11, maxDC: 250, wltpKm: 460, dcChargeMin: 25, dcChargeRange: "10-80%", heatPump: true, batteryType: "NCA", warranty: "8 yil / 192.000 km", cd: 0.23 },
-  { name: "Tesla Model Y RWD", batteryKWh: 60, effWh: 155, maxAC: 11, maxDC: 170, wltpKm: 390, dcChargeMin: 25, dcChargeRange: "10-80%", heatPump: true, batteryType: "LFP", warranty: "8 yil / 160.000 km", cd: 0.26 },
-  { name: "Tesla Model Y LR", batteryKWh: 75, effWh: 160, maxAC: 11, maxDC: 250, wltpKm: 480, dcChargeMin: 25, dcChargeRange: "10-80%", heatPump: true, batteryType: "NCA", warranty: "8 yil / 192.000 km", cd: 0.26 },
-  { name: "Tesla Model S LR", batteryKWh: 100, effWh: 180, maxAC: 11, maxDC: 250, wltpKm: 560, dcChargeMin: 30, dcChargeRange: "10-80%", heatPump: true, batteryType: "NCA", warranty: "8 yil / 240.000 km", cd: 0.208 },
-  { name: "Tesla Model X LR", batteryKWh: 100, effWh: 200, maxAC: 11, maxDC: 250, wltpKm: 500, dcChargeMin: 30, dcChargeRange: "10-80%", heatPump: true, batteryType: "NCA", warranty: "8 yil / 240.000 km", cd: 0.24 },
-  // Togg
-  { name: "Togg T10F Standart", batteryKWh: 52.4, effWh: 155, maxAC: 11, maxDC: 150, wltpKm: 327, dcChargeMin: 25, dcChargeRange: "10-80%", heatPump: false, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.27 },
-  { name: "Togg T10F Uzun Menzil", batteryKWh: 88.5, effWh: 165, maxAC: 11, maxDC: 150, wltpKm: 535, dcChargeMin: 35, dcChargeRange: "10-80%", heatPump: false, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.27 },
-  { name: "Togg T10X Uzun Menzil", batteryKWh: 88.5, effWh: 180, maxAC: 22, maxDC: 150, wltpKm: 492, dcChargeMin: 35, dcChargeRange: "10-80%", heatPump: false, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.29 },
-  { name: "Togg T10X Standart", batteryKWh: 52.4, effWh: 170, maxAC: 22, maxDC: 150, wltpKm: 314, dcChargeMin: 25, dcChargeRange: "10-80%", heatPump: false, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.29 },
+  { name: "Tesla Model 3 SR+", batteryKWh: 60, effWh: 130, maxAC: 11, maxDC: 175, wltpKm: 534, dcChargeMin: 24, dcChargeRange: "10-80%", heatPump: true, batteryType: "LFP", warranty: "8 yil / 160.000 km", cd: 0.23 },
+  { name: "Tesla Model 3 LR", batteryKWh: 82, effWh: 125, maxAC: 11, maxDC: 250, wltpKm: 750, dcChargeMin: 28, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 192.000 km", cd: 0.23 },
+  { name: "Tesla Model 3 Performance", batteryKWh: 82, effWh: 158, maxAC: 11, maxDC: 250, wltpKm: 600, dcChargeMin: 28, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 192.000 km", cd: 0.23 },
+  { name: "Tesla Model Y RWD", batteryKWh: 60, effWh: 134, maxAC: 11, maxDC: 175, wltpKm: 525, dcChargeMin: 24, dcChargeRange: "10-80%", heatPump: true, batteryType: "LFP", warranty: "8 yil / 160.000 km", cd: 0.26 },
+  { name: "Tesla Model Y LR", batteryKWh: 75, effWh: 140, maxAC: 11, maxDC: 250, wltpKm: 603, dcChargeMin: 36, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 192.000 km", cd: 0.26 },
+  { name: "Tesla Model S LR", batteryKWh: 100, effWh: 175, maxAC: 11, maxDC: 250, wltpKm: 649, dcChargeMin: 30, dcChargeRange: "10-80%", heatPump: true, batteryType: "NCA", warranty: "8 yil / 240.000 km", cd: 0.208 },
+  { name: "Tesla Model X LR", batteryKWh: 100, effWh: 191, maxAC: 11, maxDC: 250, wltpKm: 576, dcChargeMin: 30, dcChargeRange: "10-80%", heatPump: true, batteryType: "NCA", warranty: "8 yil / 240.000 km", cd: 0.24 },
+  // Togg - resmi katalog degerleri (togg.com.tr, Aralik 2026). Uzun menzil bataryasi LFP.
+  { name: "Togg T10F Standart", batteryKWh: 52.4, effWh: 172, maxAC: 11, maxDC: 180, wltpKm: 350, dcChargeMin: 26.5, dcChargeRange: "20-80%", heatPump: false, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.24 },
+  { name: "Togg T10F V1 Uzun Menzil", batteryKWh: 89.6, effWh: 170, maxAC: 11, maxDC: 180, wltpKm: 623, dcChargeMin: 26.5, dcChargeRange: "20-80%", heatPump: false, batteryType: "LFP", warranty: "8 yil / 160.000 km", cd: 0.24 },
+  { name: "Togg T10F V2 Uzun Menzil", batteryKWh: 89.6, effWh: 175, maxAC: 11, maxDC: 180, wltpKm: 610, dcChargeMin: 26.5, dcChargeRange: "20-80%", heatPump: false, batteryType: "LFP", warranty: "8 yil / 160.000 km", cd: 0.24 },
+  { name: "Togg T10F V2 4More", batteryKWh: 89.6, effWh: 203, maxAC: 11, maxDC: 180, wltpKm: 500, dcChargeMin: 26.5, dcChargeRange: "20-80%", heatPump: false, batteryType: "LFP", warranty: "8 yil / 160.000 km", cd: 0.24 },
+  { name: "Togg T10X Standart", batteryKWh: 52.4, effWh: 195, maxAC: 11, maxDC: 180, wltpKm: 314, dcChargeMin: 26.5, dcChargeRange: "20-80%", heatPump: false, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.29 },
+  { name: "Togg T10X Uzun Menzil", batteryKWh: 89.6, effWh: 197, maxAC: 11, maxDC: 180, wltpKm: 523, dcChargeMin: 26.5, dcChargeRange: "20-80%", heatPump: false, batteryType: "LFP", warranty: "8 yil / 160.000 km", cd: 0.29 },
+  { name: "Togg T10X V2 4More Obsidiyen", batteryKWh: 89.6, effWh: 223, maxAC: 11, maxDC: 180, wltpKm: 468, dcChargeMin: 26.5, dcChargeRange: "20-80%", heatPump: false, batteryType: "LFP", warranty: "8 yil / 160.000 km", cd: 0.29 },
   // BMW
-  { name: "BMW i7 eDrive60", batteryKWh: 101.7, effWh: 199, maxAC: 11, maxDC: 195, wltpKm: 625, dcChargeMin: 34, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.24 },
-  { name: "BMW iX1 eDrive20", batteryKWh: 64.7, effWh: 165, maxAC: 11, maxDC: 130, wltpKm: 395, dcChargeMin: 29, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.26 },
-  { name: "BMW iX2 xDrive30", batteryKWh: 64.7, effWh: 167, maxAC: 11, maxDC: 130, wltpKm: 417, dcChargeMin: 29, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.26 },
-  { name: "BMW iX3", batteryKWh: 74, effWh: 180, maxAC: 11, maxDC: 150, wltpKm: 410, dcChargeMin: 32, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.29 },
-  { name: "BMW i4 eDrive40", batteryKWh: 83.9, effWh: 165, maxAC: 11, maxDC: 205, wltpKm: 510, dcChargeMin: 31, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.24 },
-  { name: "BMW i5 eDrive40", batteryKWh: 83.9, effWh: 175, maxAC: 11, maxDC: 205, wltpKm: 480, dcChargeMin: 30, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.23 },
-  { name: "BMW iX xDrive40", batteryKWh: 76.6, effWh: 195, maxAC: 11, maxDC: 150, wltpKm: 395, dcChargeMin: 31, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.25 },
-  { name: "BMW iX xDrive50", batteryKWh: 111.5, effWh: 210, maxAC: 11, maxDC: 195, wltpKm: 530, dcChargeMin: 35, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.25 },
+  { name: "BMW i7 eDrive60", batteryKWh: 101.7, effWh: 191, maxAC: 22, maxDC: 200, wltpKm: 611, dcChargeMin: 30, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.24 },
+  { name: "BMW iX1 eDrive20", batteryKWh: 64.7, effWh: 141, maxAC: 11, maxDC: 130, wltpKm: 517, dcChargeMin: 30, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.26 },
+  { name: "BMW iX2 xDrive30", batteryKWh: 64.7, effWh: 152, maxAC: 11, maxDC: 130, wltpKm: 479, dcChargeMin: 30, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.26 },
+  { name: "BMW iX3", batteryKWh: 74, effWh: 176, maxAC: 11, maxDC: 155, wltpKm: 471, dcChargeMin: 35, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.29 },
+  { name: "BMW i4 eDrive40", batteryKWh: 83.9, effWh: 148, maxAC: 11, maxDC: 205, wltpKm: 613, dcChargeMin: 28, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.24 },
+  { name: "BMW i5 eDrive40", batteryKWh: 83.9, effWh: 147, maxAC: 11, maxDC: 206, wltpKm: 627, dcChargeMin: 29, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.23 },
+  { name: "BMW iX xDrive40", batteryKWh: 76.6, effWh: 194, maxAC: 11, maxDC: 148, wltpKm: 435, dcChargeMin: 34, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.25 },
+  { name: "BMW iX xDrive50", batteryKWh: 111.5, effWh: 196, maxAC: 11, maxDC: 195, wltpKm: 632, dcChargeMin: 33, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.25 },
   // Mercedes
-  { name: "Mercedes EQA 250+", batteryKWh: 70.5, effWh: 175, maxAC: 11, maxDC: 100, wltpKm: 400, dcChargeMin: 32, dcChargeRange: "10-80%", heatPump: false, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.28 },
-  { name: "Mercedes EQB 250+", batteryKWh: 70.5, effWh: 185, maxAC: 11, maxDC: 100, wltpKm: 380, dcChargeMin: 32, dcChargeRange: "10-80%", heatPump: false, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.28 },
-  { name: "Mercedes EQC 400", batteryKWh: 80, effWh: 215, maxAC: 11, maxDC: 110, wltpKm: 370, dcChargeMin: 40, dcChargeRange: "10-80%", heatPump: false, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.29 },
-  { name: "Mercedes EQE 350+", batteryKWh: 96, effWh: 175, maxAC: 11, maxDC: 170, wltpKm: 545, dcChargeMin: 32, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "10 yil / 250.000 km", cd: 0.22 },
-  { name: "Mercedes EQE SUV 350+", batteryKWh: 90.6, effWh: 201, maxAC: 11, maxDC: 170, wltpKm: 460, dcChargeMin: 32, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "10 yil / 250.000 km", cd: 0.25 },
-  { name: "Mercedes EQS 450+", batteryKWh: 107.8, effWh: 180, maxAC: 11, maxDC: 200, wltpKm: 600, dcChargeMin: 31, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "10 yil / 250.000 km", cd: 0.2 },
-  { name: "Mercedes EQS SUV 450+", batteryKWh: 108.4, effWh: 216, maxAC: 11, maxDC: 200, wltpKm: 507, dcChargeMin: 31, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "10 yil / 250.000 km", cd: 0.26 },
+  { name: "Mercedes EQA 250+", batteryKWh: 70.5, effWh: 144, maxAC: 11, maxDC: 102, wltpKm: 560, dcChargeMin: 35, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.28 },
+  { name: "Mercedes EQB 250+", batteryKWh: 70.5, effWh: 152, maxAC: 11, maxDC: 102, wltpKm: 536, dcChargeMin: 35, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.28 },
+  { name: "Mercedes EQC 400", batteryKWh: 80, effWh: 215, maxAC: 11, maxDC: 112, wltpKm: 432, dcChargeMin: 36, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.29 },
+  { name: "Mercedes EQE 350+", batteryKWh: 96, effWh: 160, maxAC: 11, maxDC: 173, wltpKm: 693, dcChargeMin: 30, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "10 yil / 250.000 km", cd: 0.22 },
+  { name: "Mercedes EQE SUV 350+", batteryKWh: 105, effWh: 181, maxAC: 11, maxDC: 173, wltpKm: 617, dcChargeMin: 30, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "10 yil / 250.000 km", cd: 0.25 },
+  { name: "Mercedes EQS 450+", batteryKWh: 129, effWh: 154, maxAC: 11, maxDC: 350, wltpKm: 926, dcChargeMin: 28, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "10 yil / 250.000 km", cd: 0.2 },
+  { name: "Mercedes EQS SUV 450+", batteryKWh: 125, effWh: 188, maxAC: 11, maxDC: 200, wltpKm: 720, dcChargeMin: 33, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "10 yil / 250.000 km", cd: 0.26 },
   // Hyundai
-  { name: "Hyundai Inster", batteryKWh: 49, effWh: 139, maxAC: 11, maxDC: 85, wltpKm: 370, dcChargeMin: 30, dcChargeRange: "10-80%", heatPump: true, batteryType: "LFP", warranty: "8 yil / 160.000 km", cd: 0.31 },
-  { name: "Hyundai Kona Electric", batteryKWh: 65.4, effWh: 150, maxAC: 11, maxDC: 100, wltpKm: 435, dcChargeMin: 41, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.29 },
-  { name: "Hyundai Ioniq 5 SR", batteryKWh: 58, effWh: 165, maxAC: 11, maxDC: 220, wltpKm: 354, dcChargeMin: 18, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.29 },
-  { name: "Hyundai Ioniq 5 LR", batteryKWh: 77.4, effWh: 170, maxAC: 11, maxDC: 240, wltpKm: 460, dcChargeMin: 18, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.29 },
-  { name: "Hyundai Ioniq 6 LR", batteryKWh: 77.4, effWh: 145, maxAC: 11, maxDC: 240, wltpKm: 535, dcChargeMin: 18, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.21 },
+  { name: "Hyundai Inster", batteryKWh: 49, effWh: 149, maxAC: 11, maxDC: 85, wltpKm: 370, dcChargeMin: 29, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.31 },
+  { name: "Hyundai Kona Electric", batteryKWh: 65.4, effWh: 147, maxAC: 11, maxDC: 105, wltpKm: 514, dcChargeMin: 37, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.29 },
+  { name: "Hyundai Ioniq 5 SR", batteryKWh: 58, effWh: 163, maxAC: 11, maxDC: 175, wltpKm: 400, dcChargeMin: 17, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.29 },
+  { name: "Hyundai Ioniq 5 LR", batteryKWh: 77.4, effWh: 170, maxAC: 11, maxDC: 233, wltpKm: 507, dcChargeMin: 17, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.29 },
+  { name: "Hyundai Ioniq 6 LR", batteryKWh: 77.4, effWh: 143, maxAC: 11, maxDC: 233, wltpKm: 614, dcChargeMin: 17, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.21 },
   // Kia
-  { name: "Kia EV3 Standard", batteryKWh: 58.3, effWh: 143, maxAC: 11, maxDC: 101, wltpKm: 410, dcChargeMin: 29, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "7 yil / 150.000 km", cd: 0.28 },
-  { name: "Kia EV3 Long Range", batteryKWh: 81.4, effWh: 148, maxAC: 11, maxDC: 128, wltpKm: 600, dcChargeMin: 31, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "7 yil / 150.000 km", cd: 0.28 },
-  { name: "Kia Niro EV", batteryKWh: 64.8, effWh: 155, maxAC: 11, maxDC: 80, wltpKm: 420, dcChargeMin: 43, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "7 yil / 150.000 km", cd: 0.29 },
-  { name: "Kia EV6 SR", batteryKWh: 58, effWh: 160, maxAC: 11, maxDC: 180, wltpKm: 360, dcChargeMin: 18, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "7 yil / 150.000 km", cd: 0.28 },
-  { name: "Kia EV6 LR", batteryKWh: 77.4, effWh: 165, maxAC: 11, maxDC: 240, wltpKm: 470, dcChargeMin: 18, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "7 yil / 150.000 km", cd: 0.28 },
-  { name: "Kia EV9 LR", batteryKWh: 99.8, effWh: 215, maxAC: 11, maxDC: 240, wltpKm: 465, dcChargeMin: 24, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "7 yil / 150.000 km", cd: 0.28 },
+  { name: "Kia EV3 Standard", batteryKWh: 58.3, effWh: 149, maxAC: 11, maxDC: 100, wltpKm: 436, dcChargeMin: 30, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "7 yil / 150.000 km", cd: 0.28 },
+  { name: "Kia EV3 Long Range", batteryKWh: 81.4, effWh: 149, maxAC: 11, maxDC: 135, wltpKm: 605, dcChargeMin: 33, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "7 yil / 150.000 km", cd: 0.28 },
+  { name: "Kia Niro EV", batteryKWh: 64.8, effWh: 162, maxAC: 11, maxDC: 94, wltpKm: 460, dcChargeMin: 41, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "7 yil / 150.000 km", cd: 0.29 },
+  { name: "Kia EV6 SR", batteryKWh: 58, effWh: 166, maxAC: 11, maxDC: 175, wltpKm: 394, dcChargeMin: 17, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "7 yil / 150.000 km", cd: 0.28 },
+  { name: "Kia EV6 LR", batteryKWh: 77.4, effWh: 165, maxAC: 11, maxDC: 233, wltpKm: 528, dcChargeMin: 17, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "7 yil / 150.000 km", cd: 0.28 },
+  { name: "Kia EV9 LR", batteryKWh: 99.8, effWh: 199, maxAC: 11, maxDC: 209, wltpKm: 579, dcChargeMin: 22, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "7 yil / 150.000 km", cd: 0.28 },
   // Volkswagen
-  { name: "VW ID.3 Pro", batteryKWh: 58, effWh: 155, maxAC: 11, maxDC: 120, wltpKm: 375, dcChargeMin: 30, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.26 },
-  { name: "VW ID.3 Pro S", batteryKWh: 77, effWh: 160, maxAC: 11, maxDC: 170, wltpKm: 480, dcChargeMin: 30, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.26 },
-  { name: "VW ID.4 Pro", batteryKWh: 77, effWh: 175, maxAC: 11, maxDC: 135, wltpKm: 440, dcChargeMin: 36, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.28 },
-  { name: "VW ID.5 GTX", batteryKWh: 77, effWh: 180, maxAC: 11, maxDC: 150, wltpKm: 430, dcChargeMin: 33, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.26 },
-  { name: "VW ID.7 Pro S", batteryKWh: 86, effWh: 160, maxAC: 11, maxDC: 200, wltpKm: 540, dcChargeMin: 26, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.23 },
-  { name: "VW ID.Buzz Pro", batteryKWh: 82, effWh: 210, maxAC: 11, maxDC: 185, wltpKm: 390, dcChargeMin: 30, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.29 },
+  { name: "VW ID.3 Pro", batteryKWh: 58, effWh: 148, maxAC: 11, maxDC: 124, wltpKm: 435, dcChargeMin: 34, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.26 },
+  { name: "VW ID.3 Pro S", batteryKWh: 77, effWh: 154, maxAC: 11, maxDC: 175, wltpKm: 557, dcChargeMin: 33, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.26 },
+  { name: "VW ID.4 Pro", batteryKWh: 77, effWh: 155, maxAC: 11, maxDC: 175, wltpKm: 572, dcChargeMin: 28, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.28 },
+  { name: "VW ID.5 GTX", batteryKWh: 77, effWh: 162, maxAC: 11, maxDC: 175, wltpKm: 533, dcChargeMin: 28, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.26 },
+  { name: "VW ID.7 Pro S", batteryKWh: 86, effWh: 136, maxAC: 11, maxDC: 200, wltpKm: 709, dcChargeMin: 27, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.23 },
+  { name: "VW ID.Buzz Pro", batteryKWh: 82, effWh: 206, maxAC: 11, maxDC: 175, wltpKm: 423, dcChargeMin: 30, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.29 },
   // Renault
-  { name: "Renault Megane E-Tech EV60", batteryKWh: 60, effWh: 155, maxAC: 22, maxDC: 130, wltpKm: 385, dcChargeMin: 30, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.28 },
-  { name: "Renault Scenic E-Tech EV87", batteryKWh: 87, effWh: 170, maxAC: 22, maxDC: 150, wltpKm: 510, dcChargeMin: 37, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.28 },
-  { name: "Renault Zoe R135", batteryKWh: 52, effWh: 145, maxAC: 22, maxDC: 50, wltpKm: 360, dcChargeMin: 55, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.29 },
+  { name: "Renault Megane E-Tech EV60", batteryKWh: 60, effWh: 150, maxAC: 11, maxDC: 129, wltpKm: 468, dcChargeMin: 33, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.28 },
+  { name: "Renault Scenic E-Tech EV87", batteryKWh: 87, effWh: 168, maxAC: 11, maxDC: 150, wltpKm: 623, dcChargeMin: 40, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.28 },
+  { name: "Renault Zoe R135", batteryKWh: 52, effWh: 164, maxAC: 22, maxDC: 46, wltpKm: 392, dcChargeMin: 56, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.29 },
   // Citroen
   { name: "Citroen Ami", batteryKWh: 5.5, effWh: 69, maxAC: 1.8, maxDC: 0, wltpKm: 75, dcChargeMin: null, dcChargeRange: "-", heatPump: false, batteryType: "LFP", warranty: "8 yil / 100.000 km", cd: 0.48 },
-  { name: "Citroen e-C3", batteryKWh: 44, effWh: 148, maxAC: 7.4, maxDC: 100, wltpKm: 300, dcChargeMin: 26, dcChargeRange: "20-80%", heatPump: false, batteryType: "LFP", warranty: "8 yil / 160.000 km", cd: 0.32 },
-  { name: "Citroen e-C3 Aircross", batteryKWh: 44, effWh: 160, maxAC: 7.4, maxDC: 100, wltpKm: 306, dcChargeMin: 26, dcChargeRange: "20-80%", heatPump: false, batteryType: "LFP", warranty: "8 yil / 160.000 km", cd: 0.32 },
-  { name: "Citroen e-C3 Aircross LR", batteryKWh: 54, effWh: 160, maxAC: 11, maxDC: 100, wltpKm: 400, dcChargeMin: 27, dcChargeRange: "20-80%", heatPump: false, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.32 },
-  { name: "Citroen e-C4", batteryKWh: 50, effWh: 160, maxAC: 11, maxDC: 100, wltpKm: 315, dcChargeMin: 30, dcChargeRange: "20-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.29 },
-  { name: "Citroen e-C4 X", batteryKWh: 50, effWh: 158, maxAC: 7.4, maxDC: 100, wltpKm: 320, dcChargeMin: 30, dcChargeRange: "20-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.29 },
-  { name: "Citroen e-C5 Aircross", batteryKWh: 73, effWh: 175, maxAC: 11, maxDC: 160, wltpKm: 415, dcChargeMin: 30, dcChargeRange: "20-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.29 },
-  { name: "Citroen e-Berlingo", batteryKWh: 50, effWh: 190, maxAC: 11, maxDC: 100, wltpKm: 265, dcChargeMin: 30, dcChargeRange: "20-80%", heatPump: false, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.32 },
-  { name: "Citroen e-SpaceTourer", batteryKWh: 75, effWh: 250, maxAC: 11, maxDC: 100, wltpKm: 300, dcChargeMin: 45, dcChargeRange: "20-80%", heatPump: false, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.31 },
+  { name: "Citroen e-C3", batteryKWh: 44, effWh: 164, maxAC: 7.4, maxDC: 97, wltpKm: 327, dcChargeMin: 31, dcChargeRange: "10-80%", heatPump: false, batteryType: "LFP", warranty: "8 yil / 160.000 km", cd: 0.32 },
+  { name: "Citroen e-C3 Aircross", batteryKWh: 44, effWh: 180, maxAC: 7.4, maxDC: 97, wltpKm: 309, dcChargeMin: 31, dcChargeRange: "10-80%", heatPump: false, batteryType: "LFP", warranty: "8 yil / 160.000 km", cd: 0.32 },
+  { name: "Citroen e-C3 Aircross LR", batteryKWh: 54, effWh: 160, maxAC: 7.4, maxDC: 100, wltpKm: 401, dcChargeMin: 33, dcChargeRange: "10-80%", heatPump: false, batteryType: "LFP", warranty: "8 yil / 160.000 km", cd: 0.32 },
+  { name: "Citroen e-C4", batteryKWh: 50, effWh: 145, maxAC: 7.4, maxDC: 101, wltpKm: 373, dcChargeMin: 28, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.29 },
+  { name: "Citroen e-C4 X", batteryKWh: 50, effWh: 150, maxAC: 7.4, maxDC: 101, wltpKm: 360, dcChargeMin: 28, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.29 },
+  { name: "Citroen e-C5 Aircross", batteryKWh: 73, effWh: 170, maxAC: 11, maxDC: 160, wltpKm: 520, dcChargeMin: 36, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.29 },
+  { name: "Citroen e-Berlingo", batteryKWh: 50, effWh: 174, maxAC: 7.4, maxDC: 100, wltpKm: 345, dcChargeMin: 28, dcChargeRange: "10-80%", heatPump: false, batteryType: "LFP", warranty: "8 yil / 160.000 km", cd: 0.32 },
+  { name: "Citroen e-SpaceTourer", batteryKWh: 75, effWh: 227, maxAC: 7.4, maxDC: 100, wltpKm: 351, dcChargeMin: 40, dcChargeRange: "10-80%", heatPump: false, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.31 },
   // Peugeot
-  { name: "Peugeot e-208", batteryKWh: 50, effWh: 150, maxAC: 11, maxDC: 100, wltpKm: 335, dcChargeMin: 30, dcChargeRange: "20-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.29 },
-  { name: "Peugeot e-2008", batteryKWh: 50, effWh: 165, maxAC: 11, maxDC: 100, wltpKm: 305, dcChargeMin: 30, dcChargeRange: "20-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.31 },
-  { name: "Peugeot e-308", batteryKWh: 54, effWh: 155, maxAC: 11, maxDC: 100, wltpKm: 350, dcChargeMin: 30, dcChargeRange: "20-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.28 },
-  { name: "Peugeot e-3008", batteryKWh: 73, effWh: 170, maxAC: 11, maxDC: 160, wltpKm: 430, dcChargeMin: 30, dcChargeRange: "20-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.28 },
-  { name: "Peugeot e-5008", batteryKWh: 73, effWh: 171, maxAC: 11, maxDC: 160, wltpKm: 502, dcChargeMin: 30, dcChargeRange: "20-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.28 },
-  { name: "Peugeot e-Traveller", batteryKWh: 75, effWh: 237, maxAC: 11, maxDC: 100, wltpKm: 322, dcChargeMin: 45, dcChargeRange: "20-80%", heatPump: false, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.31 },
+  { name: "Peugeot e-208", batteryKWh: 50, effWh: 154, maxAC: 7.4, maxDC: 101, wltpKm: 373, dcChargeMin: 28, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.29 },
+  { name: "Peugeot e-2008", batteryKWh: 50, effWh: 157, maxAC: 7.4, maxDC: 101, wltpKm: 345, dcChargeMin: 28, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.31 },
+  { name: "Peugeot e-308", batteryKWh: 54, effWh: 149, maxAC: 11, maxDC: 107, wltpKm: 416, dcChargeMin: 28, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.28 },
+  { name: "Peugeot e-3008", batteryKWh: 73, effWh: 167, maxAC: 11, maxDC: 160, wltpKm: 542, dcChargeMin: 36, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.28 },
+  { name: "Peugeot e-5008", batteryKWh: 73, effWh: 177, maxAC: 11, maxDC: 160, wltpKm: 542, dcChargeMin: 36, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.28 },
+  { name: "Peugeot e-Traveller", batteryKWh: 75, effWh: 224, maxAC: 7.4, maxDC: 100, wltpKm: 370, dcChargeMin: 40, dcChargeRange: "10-80%", heatPump: false, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.31 },
   // Opel
-  { name: "Opel Corsa Electric", batteryKWh: 50, effWh: 150, maxAC: 11, maxDC: 100, wltpKm: 335, dcChargeMin: 30, dcChargeRange: "20-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.29 },
-  { name: "Opel Mokka Electric", batteryKWh: 50, effWh: 165, maxAC: 11, maxDC: 100, wltpKm: 305, dcChargeMin: 30, dcChargeRange: "20-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.32 },
-  { name: "Opel Astra Electric", batteryKWh: 54, effWh: 158, maxAC: 11, maxDC: 100, wltpKm: 345, dcChargeMin: 30, dcChargeRange: "20-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.28 },
-  { name: "Opel Frontera Electric", batteryKWh: 44, effWh: 161, maxAC: 7.4, maxDC: 100, wltpKm: 305, dcChargeMin: 26, dcChargeRange: "20-80%", heatPump: false, batteryType: "LFP", warranty: "8 yil / 160.000 km", cd: 0.32 },
-  { name: "Opel Grandland Electric", batteryKWh: 73, effWh: 170, maxAC: 11, maxDC: 160, wltpKm: 523, dcChargeMin: 30, dcChargeRange: "20-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.28 },
+  { name: "Opel Corsa Electric", batteryKWh: 50, effWh: 157, maxAC: 7.4, maxDC: 101, wltpKm: 357, dcChargeMin: 28, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.29 },
+  { name: "Opel Mokka Electric", batteryKWh: 50, effWh: 153, maxAC: 7.4, maxDC: 101, wltpKm: 345, dcChargeMin: 28, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.32 },
+  { name: "Opel Astra Electric", batteryKWh: 54, effWh: 147, maxAC: 11, maxDC: 107, wltpKm: 419, dcChargeMin: 28, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.28 },
+  { name: "Opel Frontera Electric", batteryKWh: 44, effWh: 180, maxAC: 7.4, maxDC: 97, wltpKm: 310, dcChargeMin: 31, dcChargeRange: "10-80%", heatPump: false, batteryType: "LFP", warranty: "8 yil / 160.000 km", cd: 0.32 },
+  { name: "Opel Grandland Electric", batteryKWh: 73, effWh: 169, maxAC: 11, maxDC: 160, wltpKm: 525, dcChargeMin: 36, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.28 },
   // Fiat
-  { name: "Fiat 500e", batteryKWh: 42, effWh: 140, maxAC: 11, maxDC: 85, wltpKm: 300, dcChargeMin: 35, dcChargeRange: "20-80%", heatPump: false, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.31 },
-  { name: "Fiat 600e", batteryKWh: 54, effWh: 160, maxAC: 11, maxDC: 100, wltpKm: 340, dcChargeMin: 30, dcChargeRange: "20-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.31 },
-  { name: "Fiat Grande Panda Electric", batteryKWh: 44, effWh: 155, maxAC: 7.4, maxDC: 100, wltpKm: 320, dcChargeMin: 27, dcChargeRange: "20-80%", heatPump: false, batteryType: "LFP", warranty: "8 yil / 160.000 km", cd: 0.32 },
+  { name: "Fiat 500e", batteryKWh: 42, effWh: 134, maxAC: 11, maxDC: 85, wltpKm: 334, dcChargeMin: 25, dcChargeRange: "10-80%", heatPump: false, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.31 },
+  { name: "Fiat 600e", batteryKWh: 54, effWh: 151, maxAC: 11, maxDC: 107, wltpKm: 409, dcChargeMin: 28, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.31 },
+  { name: "Fiat Grande Panda Electric", batteryKWh: 44, effWh: 167, maxAC: 7.4, maxDC: 97, wltpKm: 322, dcChargeMin: 31, dcChargeRange: "10-80%", heatPump: false, batteryType: "LFP", warranty: "8 yil / 160.000 km", cd: 0.32 },
   // BYD
-  { name: "BYD Atto 2", batteryKWh: 45.1, effWh: 148, maxAC: 6.6, maxDC: 70, wltpKm: 305, dcChargeMin: 35, dcChargeRange: "10-80%", heatPump: true, batteryType: "LFP", warranty: "8 yil / 200.000 km", cd: 0.31 },
-  { name: "BYD Atto 3", batteryKWh: 60.5, effWh: 170, maxAC: 7, maxDC: 88, wltpKm: 356, dcChargeMin: 37, dcChargeRange: "10-80%", heatPump: true, batteryType: "LFP", warranty: "8 yil / 200.000 km", cd: 0.29 },
-  { name: "BYD Dolphin", batteryKWh: 60.5, effWh: 148, maxAC: 7, maxDC: 88, wltpKm: 410, dcChargeMin: 37, dcChargeRange: "10-80%", heatPump: true, batteryType: "LFP", warranty: "8 yil / 200.000 km", cd: 0.29 },
-  { name: "BYD Seal", batteryKWh: 82.5, effWh: 160, maxAC: 7, maxDC: 150, wltpKm: 516, dcChargeMin: 33, dcChargeRange: "10-80%", heatPump: true, batteryType: "LFP", warranty: "8 yil / 200.000 km", cd: 0.22 },
-  { name: "BYD Seal U", batteryKWh: 87.0, effWh: 180, maxAC: 7, maxDC: 140, wltpKm: 483, dcChargeMin: 38, dcChargeRange: "10-80%", heatPump: true, batteryType: "LFP", warranty: "8 yil / 200.000 km", cd: 0.22 },
-  { name: "BYD Han", batteryKWh: 85.4, effWh: 175, maxAC: 7, maxDC: 120, wltpKm: 490, dcChargeMin: 37, dcChargeRange: "10-80%", heatPump: true, batteryType: "LFP", warranty: "8 yil / 200.000 km", cd: 0.23 },
-  { name: "BYD Tang EV", batteryKWh: 108.8, effWh: 220, maxAC: 7, maxDC: 166, wltpKm: 495, dcChargeMin: 40, dcChargeRange: "10-80%", heatPump: true, batteryType: "LFP", warranty: "8 yil / 200.000 km", cd: 0.29 },
+  { name: "BYD Atto 2", batteryKWh: 45.1, effWh: 160, maxAC: 11, maxDC: 65, wltpKm: 312, dcChargeMin: 39, dcChargeRange: "10-80%", heatPump: true, batteryType: "LFP", warranty: "8 yil / 200.000 km", cd: 0.31 },
+  { name: "BYD Atto 3", batteryKWh: 60.5, effWh: 160, maxAC: 11, maxDC: 110, wltpKm: 420, dcChargeMin: 36, dcChargeRange: "10-80%", heatPump: true, batteryType: "LFP", warranty: "8 yil / 200.000 km", cd: 0.29 },
+  { name: "BYD Dolphin", batteryKWh: 60.5, effWh: 159, maxAC: 11, maxDC: 110, wltpKm: 427, dcChargeMin: 36, dcChargeRange: "10-80%", heatPump: true, batteryType: "LFP", warranty: "8 yil / 200.000 km", cd: 0.29 },
+  { name: "BYD Seal", batteryKWh: 82.5, effWh: 166, maxAC: 11, maxDC: 150, wltpKm: 570, dcChargeMin: 36, dcChargeRange: "10-80%", heatPump: true, batteryType: "LFP", warranty: "8 yil / 200.000 km", cd: 0.22 },
+  { name: "BYD Seal U", batteryKWh: 87.0, effWh: 205, maxAC: 11, maxDC: 140, wltpKm: 500, dcChargeMin: 45, dcChargeRange: "10-80%", heatPump: true, batteryType: "LFP", warranty: "8 yil / 200.000 km", cd: 0.22 },
+  { name: "BYD Han", batteryKWh: 85.4, effWh: 185, maxAC: 6.6, maxDC: 120, wltpKm: 521, dcChargeMin: 44, dcChargeRange: "10-80%", heatPump: true, batteryType: "LFP", warranty: "8 yil / 200.000 km", cd: 0.23 },
+  { name: "BYD Tang EV", batteryKWh: 108.8, effWh: 240, maxAC: 11, maxDC: 170, wltpKm: 530, dcChargeMin: 48, dcChargeRange: "10-80%", heatPump: true, batteryType: "LFP", warranty: "8 yil / 200.000 km", cd: 0.29 },
   // MG
-  { name: "MG4 Standard", batteryKWh: 51, effWh: 155, maxAC: 11, maxDC: 117, wltpKm: 330, dcChargeMin: 26, dcChargeRange: "10-80%", heatPump: false, batteryType: "LFP", warranty: "7 yil / 150.000 km", cd: 0.27 },
-  { name: "MG4 Long Range", batteryKWh: 64, effWh: 160, maxAC: 11, maxDC: 135, wltpKm: 400, dcChargeMin: 30, dcChargeRange: "10-80%", heatPump: false, batteryType: "NMC", warranty: "7 yil / 150.000 km", cd: 0.27 },
-  { name: "MG4 XPower", batteryKWh: 64, effWh: 170, maxAC: 11, maxDC: 135, wltpKm: 375, dcChargeMin: 30, dcChargeRange: "10-80%", heatPump: false, batteryType: "NMC", warranty: "7 yil / 150.000 km", cd: 0.27 },
-  { name: "MG Marvel R", batteryKWh: 70, effWh: 185, maxAC: 11, maxDC: 92, wltpKm: 380, dcChargeMin: 43, dcChargeRange: "10-80%", heatPump: false, batteryType: "NMC", warranty: "7 yil / 150.000 km", cd: 0.29 },
-  { name: "MG ZS EV", batteryKWh: 72.6, effWh: 175, maxAC: 11, maxDC: 92, wltpKm: 415, dcChargeMin: 42, dcChargeRange: "10-80%", heatPump: false, batteryType: "NMC", warranty: "7 yil / 150.000 km", cd: 0.33 },
+  { name: "MG4 Standard", batteryKWh: 51, effWh: 167, maxAC: 6.6, maxDC: 87, wltpKm: 353, dcChargeMin: 35, dcChargeRange: "10-80%", heatPump: false, batteryType: "LFP", warranty: "7 yil / 150.000 km", cd: 0.27 },
+  { name: "MG4 Long Range", batteryKWh: 64, effWh: 157, maxAC: 6.6, maxDC: 142, wltpKm: 465, dcChargeMin: 25, dcChargeRange: "10-80%", heatPump: false, batteryType: "NMC", warranty: "7 yil / 150.000 km", cd: 0.27 },
+  { name: "MG4 XPower", batteryKWh: 64, effWh: 187, maxAC: 6.6, maxDC: 142, wltpKm: 400, dcChargeMin: 25, dcChargeRange: "10-80%", heatPump: false, batteryType: "NMC", warranty: "7 yil / 150.000 km", cd: 0.27 },
+  { name: "MG Marvel R", batteryKWh: 70, effWh: 194, maxAC: 11, maxDC: 94, wltpKm: 402, dcChargeMin: 38, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "7 yil / 150.000 km", cd: 0.29 },
+  { name: "MG ZS EV", batteryKWh: 72.6, effWh: 178, maxAC: 6.6, maxDC: 94, wltpKm: 440, dcChargeMin: 37, dcChargeRange: "10-80%", heatPump: false, batteryType: "NMC", warranty: "7 yil / 150.000 km", cd: 0.33 },
   // Volvo
-  { name: "Volvo EX30 SR", batteryKWh: 51, effWh: 150, maxAC: 11, maxDC: 134, wltpKm: 340, dcChargeMin: 25, dcChargeRange: "10-80%", heatPump: true, batteryType: "LFP", warranty: "8 yil / 160.000 km", cd: 0.28 },
-  { name: "Volvo EX30 LR", batteryKWh: 69, effWh: 155, maxAC: 11, maxDC: 153, wltpKm: 445, dcChargeMin: 26, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.28 },
-  { name: "Volvo EX40 (XC40 Recharge)", batteryKWh: 82, effWh: 185, maxAC: 11, maxDC: 200, wltpKm: 440, dcChargeMin: 28, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.32 },
-  { name: "Volvo EC40 (C40 Recharge)", batteryKWh: 82, effWh: 180, maxAC: 11, maxDC: 200, wltpKm: 455, dcChargeMin: 28, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.28 },
-  { name: "Volvo EX90 Twin Motor", batteryKWh: 111, effWh: 210, maxAC: 11, maxDC: 250, wltpKm: 530, dcChargeMin: 30, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.29 },
+  { name: "Volvo EX30 SR", batteryKWh: 51, effWh: 170, maxAC: 11, maxDC: 134, wltpKm: 339, dcChargeMin: 27, dcChargeRange: "10-80%", heatPump: true, batteryType: "LFP", warranty: "8 yil / 160.000 km", cd: 0.28 },
+  { name: "Volvo EX30 LR", batteryKWh: 69, effWh: 170, maxAC: 11, maxDC: 158, wltpKm: 476, dcChargeMin: 28, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.28 },
+  { name: "Volvo EX40 (XC40 Recharge)", batteryKWh: 82, effWh: 175, maxAC: 11, maxDC: 207, wltpKm: 540, dcChargeMin: 32, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.32 },
+  { name: "Volvo EC40 (C40 Recharge)", batteryKWh: 82, effWh: 172, maxAC: 11, maxDC: 207, wltpKm: 554, dcChargeMin: 32, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.28 },
+  { name: "Volvo EX90 Twin Motor", batteryKWh: 106, effWh: 192, maxAC: 11, maxDC: 350, wltpKm: 625, dcChargeMin: 23, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.29 },
   // Cupra / SEAT
-  { name: "Cupra Born 58 kWh", batteryKWh: 58, effWh: 155, maxAC: 11, maxDC: 120, wltpKm: 375, dcChargeMin: 29, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.27 },
-  { name: "Cupra Born 77 kWh", batteryKWh: 77, effWh: 160, maxAC: 11, maxDC: 170, wltpKm: 480, dcChargeMin: 30, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.27 },
-  { name: "Cupra Tavascan", batteryKWh: 77, effWh: 180, maxAC: 11, maxDC: 135, wltpKm: 430, dcChargeMin: 36, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.27 },
+  { name: "Cupra Born 58 kWh", batteryKWh: 58, effWh: 142, maxAC: 11, maxDC: 105, wltpKm: 484, dcChargeMin: 27, dcChargeRange: "10-80%", heatPump: true, batteryType: "LFP", warranty: "8 yil / 160.000 km", cd: 0.27 },
+  { name: "Cupra Born 77 kWh", batteryKWh: 77, effWh: 157, maxAC: 11, maxDC: 175, wltpKm: 555, dcChargeMin: 27, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.27 },
+  { name: "Cupra Tavascan", batteryKWh: 77, effWh: 156, maxAC: 11, maxDC: 135, wltpKm: 557, dcChargeMin: 30, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.27 },
   // Skoda
-  { name: "Skoda Enyaq iV 60", batteryKWh: 58, effWh: 165, maxAC: 11, maxDC: 120, wltpKm: 355, dcChargeMin: 29, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.26 },
-  { name: "Skoda Enyaq iV 80", batteryKWh: 77, effWh: 170, maxAC: 11, maxDC: 135, wltpKm: 455, dcChargeMin: 36, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.26 },
-  { name: "Skoda Enyaq Coupe RS", batteryKWh: 77, effWh: 175, maxAC: 11, maxDC: 175, wltpKm: 440, dcChargeMin: 29, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.23 },
+  { name: "Skoda Enyaq iV 60", batteryKWh: 58, effWh: 146, maxAC: 11, maxDC: 124, wltpKm: 413, dcChargeMin: 34, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.26 },
+  { name: "Skoda Enyaq iV 80", batteryKWh: 77, effWh: 152, maxAC: 11, maxDC: 143, wltpKm: 548, dcChargeMin: 27, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.26 },
+  { name: "Skoda Enyaq Coupe RS", batteryKWh: 77, effWh: 157, maxAC: 11, maxDC: 175, wltpKm: 549, dcChargeMin: 28, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.23 },
   // Audi
-  { name: "Audi Q4 e-tron 40", batteryKWh: 76.6, effWh: 175, maxAC: 11, maxDC: 135, wltpKm: 440, dcChargeMin: 36, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.28 },
-  { name: "Audi Q4 e-tron 50", batteryKWh: 76.6, effWh: 185, maxAC: 11, maxDC: 175, wltpKm: 415, dcChargeMin: 28, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.28 },
+  { name: "Audi Q4 e-tron 40", batteryKWh: 76.6, effWh: 168, maxAC: 11, maxDC: 143, wltpKm: 524, dcChargeMin: 27, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.28 },
+  { name: "Audi Q4 e-tron 50", batteryKWh: 76.6, effWh: 166, maxAC: 11, maxDC: 175, wltpKm: 511, dcChargeMin: 33, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.28 },
   { name: "Audi Q8 e-tron 55", batteryKWh: 114, effWh: 210, maxAC: 11, maxDC: 170, wltpKm: 540, dcChargeMin: 31, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.28 },
-  { name: "Audi e-tron GT", batteryKWh: 93.4, effWh: 195, maxAC: 11, maxDC: 270, wltpKm: 480, dcChargeMin: 23, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.24 },
+  { name: "Audi e-tron GT", batteryKWh: 93.4, effWh: 198, maxAC: 11, maxDC: 268, wltpKm: 498, dcChargeMin: 19, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.24 },
   // Porsche
-  { name: "Porsche Taycan", batteryKWh: 79.2, effWh: 190, maxAC: 11, maxDC: 270, wltpKm: 415, dcChargeMin: 22, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.22 },
-  { name: "Porsche Taycan Performance", batteryKWh: 93.4, effWh: 200, maxAC: 11, maxDC: 270, wltpKm: 465, dcChargeMin: 22, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.22 },
-  { name: "Porsche Macan Electric", batteryKWh: 100, effWh: 195, maxAC: 11, maxDC: 270, wltpKm: 510, dcChargeMin: 22, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.25 },
+  { name: "Porsche Taycan", batteryKWh: 79.2, effWh: 194, maxAC: 11, maxDC: 223, wltpKm: 448, dcChargeMin: 18, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.22 },
+  { name: "Porsche Taycan Performance", batteryKWh: 93.4, effWh: 203, maxAC: 11, maxDC: 268, wltpKm: 508, dcChargeMin: 19, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.22 },
+  { name: "Porsche Macan Electric", batteryKWh: 100, effWh: 168, maxAC: 11, maxDC: 269, wltpKm: 652, dcChargeMin: 23, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.25 },
   // Nissan
-  { name: "Nissan Leaf 40 kWh", batteryKWh: 40, effWh: 155, maxAC: 6.6, maxDC: 50, wltpKm: 258, dcChargeMin: 40, dcChargeRange: "20-80%", heatPump: false, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.28 },
-  { name: "Nissan Leaf e+ 62 kWh", batteryKWh: 62, effWh: 165, maxAC: 6.6, maxDC: 100, wltpKm: 375, dcChargeMin: 40, dcChargeRange: "20-80%", heatPump: false, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.28 },
-  { name: "Nissan Ariya 63 kWh", batteryKWh: 63, effWh: 165, maxAC: 22, maxDC: 130, wltpKm: 380, dcChargeMin: 28, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.3 },
-  { name: "Nissan Ariya 87 kWh", batteryKWh: 87, effWh: 175, maxAC: 22, maxDC: 130, wltpKm: 495, dcChargeMin: 35, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.3 },
+  { name: "Nissan Leaf 40 kWh", batteryKWh: 40, effWh: 166, maxAC: 3.6, maxDC: 46, wltpKm: 285, dcChargeMin: 43, dcChargeRange: "10-80%", heatPump: false, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.28 },
+  { name: "Nissan Leaf e+ 62 kWh", batteryKWh: 62, effWh: 178, maxAC: 6.6, maxDC: 100, wltpKm: 398, dcChargeMin: 40, dcChargeRange: "20-80%", heatPump: false, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.28 },
+  { name: "Nissan Ariya 63 kWh", batteryKWh: 63, effWh: 176, maxAC: 11, maxDC: 130, wltpKm: 403, dcChargeMin: 40, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.3 },
+  { name: "Nissan Ariya 87 kWh", batteryKWh: 87, effWh: 182, maxAC: 11, maxDC: 130, wltpKm: 531, dcChargeMin: 48, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.3 },
   // Toyota / Lexus
-  { name: "Toyota bZ4X", batteryKWh: 71.4, effWh: 175, maxAC: 6.6, maxDC: 150, wltpKm: 410, dcChargeMin: 30, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.28 },
-  { name: "Lexus RZ 450e", batteryKWh: 71.4, effWh: 185, maxAC: 11, maxDC: 150, wltpKm: 385, dcChargeMin: 30, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.28 },
-  { name: "Lexus UX 300e", batteryKWh: 72.8, effWh: 175, maxAC: 6.6, maxDC: 150, wltpKm: 415, dcChargeMin: 30, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.3 },
+  { name: "Toyota bZ4X", batteryKWh: 71.4, effWh: 139, maxAC: 11, maxDC: 150, wltpKm: 569, dcChargeMin: 28, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.28 },
+  { name: "Lexus RZ 450e", batteryKWh: 71.4, effWh: 168, maxAC: 11, maxDC: 147, wltpKm: 440, dcChargeMin: 33, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.28 },
+  { name: "Lexus UX 300e", batteryKWh: 72.8, effWh: 167, maxAC: 6.6, maxDC: 50, wltpKm: 450, dcChargeMin: 81, dcChargeRange: "10-80%", heatPump: false, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.3 },
   // Ford
-  { name: "Ford Mustang Mach-E SR", batteryKWh: 70, effWh: 175, maxAC: 11, maxDC: 115, wltpKm: 400, dcChargeMin: 38, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.27 },
-  { name: "Ford Mustang Mach-E LR", batteryKWh: 91, effWh: 180, maxAC: 11, maxDC: 150, wltpKm: 505, dcChargeMin: 36, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.27 },
-  { name: "Ford Explorer Electric", batteryKWh: 77, effWh: 175, maxAC: 11, maxDC: 185, wltpKm: 440, dcChargeMin: 26, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.28 },
+  { name: "Ford Mustang Mach-E SR", batteryKWh: 78, effWh: 185, maxAC: 11, maxDC: 150, wltpKm: 470, dcChargeMin: 32, dcChargeRange: "10-80%", heatPump: true, batteryType: "LFP", warranty: "8 yil / 160.000 km", cd: 0.27 },
+  { name: "Ford Mustang Mach-E LR", batteryKWh: 91, effWh: 173, maxAC: 11, maxDC: 150, wltpKm: 600, dcChargeMin: 35, dcChargeRange: "10-80%", heatPump: false, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.27 },
+  { name: "Ford Explorer Electric", batteryKWh: 84, effWh: 145, maxAC: 11, maxDC: 183, wltpKm: 602, dcChargeMin: 30, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.28 },
   // Mini / Smart
-  { name: "Mini Cooper SE", batteryKWh: 54.2, effWh: 155, maxAC: 11, maxDC: 95, wltpKm: 350, dcChargeMin: 30, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.28 },
-  { name: "Mini Countryman SE ALL4", batteryKWh: 66.5, effWh: 175, maxAC: 11, maxDC: 130, wltpKm: 380, dcChargeMin: 29, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.26 },
-  { name: "Smart #1 Pro+", batteryKWh: 66, effWh: 165, maxAC: 22, maxDC: 150, wltpKm: 400, dcChargeMin: 30, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 150.000 km", cd: 0.29 },
-  { name: "Smart #3", batteryKWh: 66, effWh: 170, maxAC: 22, maxDC: 150, wltpKm: 390, dcChargeMin: 30, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 150.000 km", cd: 0.27 },
+  { name: "Mini Cooper SE", batteryKWh: 54.2, effWh: 141, maxAC: 11, maxDC: 95, wltpKm: 402, dcChargeMin: 29, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.28 },
+  { name: "Mini Countryman SE ALL4", batteryKWh: 66.5, effWh: 158, maxAC: 11, maxDC: 128, wltpKm: 467, dcChargeMin: 34, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.26 },
+  { name: "Smart #1 Pro+", batteryKWh: 66, effWh: 170, maxAC: 22, maxDC: 150, wltpKm: 420, dcChargeMin: 30, dcChargeRange: "10-80%", heatPump: false, batteryType: "NMC", warranty: "8 yil / 150.000 km", cd: 0.29 },
+  { name: "Smart #3", batteryKWh: 66, effWh: 168, maxAC: 22, maxDC: 150, wltpKm: 435, dcChargeMin: 30, dcChargeRange: "10-80%", heatPump: false, batteryType: "NMC", warranty: "8 yil / 150.000 km", cd: 0.27 },
   // Dacia
-  { name: "Dacia Spring Electric", batteryKWh: 26.8, effWh: 140, maxAC: 7.4, maxDC: 30, wltpKm: 190, dcChargeMin: 56, dcChargeRange: "20-80%", heatPump: false, batteryType: "NMC", warranty: "8 yil / 120.000 km", cd: 0.33 },
+  { name: "Dacia Spring Electric", batteryKWh: 26.8, effWh: 145, maxAC: 6.6, maxDC: 34, wltpKm: 220, dcChargeMin: 38, dcChargeRange: "10-80%", heatPump: false, batteryType: "NMC", warranty: "8 yil / 120.000 km", cd: 0.33 },
   // Jaguar
-  { name: "Jaguar I-Pace", batteryKWh: 90, effWh: 220, maxAC: 11, maxDC: 104, wltpKm: 410, dcChargeMin: 45, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.29 },
+  { name: "Jaguar I-Pace", batteryKWh: 90, effWh: 220, maxAC: 11, maxDC: 104, wltpKm: 470, dcChargeMin: 45, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.29 },
   // Alfa Romeo
-  { name: "Alfa Romeo Junior Elettrica", batteryKWh: 54, effWh: 155, maxAC: 11, maxDC: 100, wltpKm: 410, dcChargeMin: 30, dcChargeRange: "20-80%", heatPump: false, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.28 },
+  { name: "Alfa Romeo Junior Elettrica", batteryKWh: 54, effWh: 142, maxAC: 11, maxDC: 107, wltpKm: 412, dcChargeMin: 28, dcChargeRange: "10-80%", heatPump: false, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.28 },
   // DS
-  { name: "DS3 E-Tense", batteryKWh: 54, effWh: 156, maxAC: 11, maxDC: 100, wltpKm: 402, dcChargeMin: 30, dcChargeRange: "20-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.28 },
+  { name: "DS3 E-Tense", batteryKWh: 54, effWh: 142, maxAC: 11, maxDC: 107, wltpKm: 435, dcChargeMin: 28, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.28 },
   // Honda
-  { name: "Honda e:Ny1", batteryKWh: 68.8, effWh: 179, maxAC: 11, maxDC: 78, wltpKm: 412, dcChargeMin: 45, dcChargeRange: "10-80%", heatPump: false, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.3 },
+  { name: "Honda e:Ny1", batteryKWh: 68.8, effWh: 182, maxAC: 11, maxDC: 78, wltpKm: 412, dcChargeMin: 46, dcChargeRange: "10-80%", heatPump: false, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.3 },
   // Leapmotor (Stellantis)
-  { name: "Leapmotor T03", batteryKWh: 37.3, effWh: 135, maxAC: 6.6, maxDC: 48, wltpKm: 265, dcChargeMin: 36, dcChargeRange: "20-80%", heatPump: false, batteryType: "LFP", warranty: "8 yil / 150.000 km", cd: 0.33 },
-  { name: "Leapmotor C10", batteryKWh: 69.9, effWh: 161, maxAC: 11, maxDC: 84, wltpKm: 420, dcChargeMin: 30, dcChargeRange: "20-80%", heatPump: true, batteryType: "LFP", warranty: "8 yil / 150.000 km", cd: 0.27 },
+  { name: "Leapmotor T03", batteryKWh: 37.3, effWh: 157, maxAC: 6.6, maxDC: 48, wltpKm: 275, dcChargeMin: 53, dcChargeRange: "10-80%", heatPump: false, batteryType: "LFP", warranty: "8 yil / 150.000 km", cd: 0.33 },
+  { name: "Leapmotor C10", batteryKWh: 69.9, effWh: 185, maxAC: 11, maxDC: 84, wltpKm: 425, dcChargeMin: 44, dcChargeRange: "10-80%", heatPump: true, batteryType: "LFP", warranty: "8 yil / 150.000 km", cd: 0.27 },
   // GWM ORA
-  { name: "GWM ORA 03", batteryKWh: 48, effWh: 155, maxAC: 6.6, maxDC: 67, wltpKm: 310, dcChargeMin: 38, dcChargeRange: "10-80%", heatPump: false, batteryType: "LFP", warranty: "8 yil / 150.000 km", cd: 0.3 },
-  { name: "GWM ORA 07", batteryKWh: 63.5, effWh: 163, maxAC: 11, maxDC: 80, wltpKm: 440, dcChargeMin: 42, dcChargeRange: "10-80%", heatPump: false, batteryType: "NMC", warranty: "8 yil / 150.000 km", cd: 0.27 },
+  { name: "GWM ORA 03", batteryKWh: 48, effWh: 167, maxAC: 11, maxDC: 64, wltpKm: 310, dcChargeMin: 45, dcChargeRange: "10-80%", heatPump: false, batteryType: "LFP", warranty: "8 yil / 150.000 km", cd: 0.3 },
+  { name: "GWM ORA 07", batteryKWh: 63.5, effWh: 165, maxAC: 11, maxDC: 88, wltpKm: 440, dcChargeMin: 38, dcChargeRange: "10-80%", heatPump: false, batteryType: "LFP", warranty: "8 yil / 150.000 km", cd: 0.27 },
   // Skywell
-  { name: "Skywell ET5", batteryKWh: 72, effWh: 175, maxAC: 6.6, maxDC: 60, wltpKm: 400, dcChargeMin: 60, dcChargeRange: "20-80%", heatPump: false, batteryType: "NMC", warranty: "5 yil / 150.000 km", cd: 0.31 },
+  { name: "Skywell ET5", batteryKWh: 75, effWh: 189, maxAC: 11, maxDC: 140, wltpKm: 456, dcChargeMin: 30, dcChargeRange: "10-80%", heatPump: true, batteryType: "LFP", warranty: "5 yil / 150.000 km", cd: 0.31 },
   // Seres
-  { name: "Seres 3", batteryKWh: 52, effWh: 170, maxAC: 6.6, maxDC: 80, wltpKm: 305, dcChargeMin: 35, dcChargeRange: "20-80%", heatPump: false, batteryType: "NMC", warranty: "8 yil / 150.000 km", cd: 0.32 },
+  { name: "Seres 3", batteryKWh: 52, effWh: 162, maxAC: 6.6, maxDC: 56, wltpKm: 327, dcChargeMin: 45, dcChargeRange: "10-80%", heatPump: false, batteryType: "NMC", warranty: "8 yil / 150.000 km", cd: 0.32 },
   { name: "Seres 5", batteryKWh: 80, effWh: 180, maxAC: 11, maxDC: 150, wltpKm: 445, dcChargeMin: 30, dcChargeRange: "10-80%", heatPump: true, batteryType: "NMC", warranty: "8 yil / 150.000 km", cd: 0.29 },
   // SsangYong
-  { name: "SsangYong Torres EVX", batteryKWh: 73.4, effWh: 181, maxAC: 11, maxDC: 120, wltpKm: 405, dcChargeMin: 33, dcChargeRange: "10-80%", heatPump: false, batteryType: "LFP", warranty: "8 yil / 160.000 km", cd: 0.34 },
+  { name: "SsangYong Torres EVX", batteryKWh: 73.4, effWh: 187, maxAC: 11, maxDC: 120, wltpKm: 462, dcChargeMin: 37, dcChargeRange: "10-80%", heatPump: false, batteryType: "LFP", warranty: "8 yil / 160.000 km", cd: 0.34 },
   // Diger
   { name: "Diger (50 kWh)", batteryKWh: 50, effWh: 160, maxAC: 11, maxDC: 100, wltpKm: 310, dcChargeMin: 35, dcChargeRange: "10-80%", heatPump: false, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.3 },
   { name: "Diger (75 kWh)", batteryKWh: 75, effWh: 170, maxAC: 11, maxDC: 150, wltpKm: 440, dcChargeMin: 35, dcChargeRange: "10-80%", heatPump: false, batteryType: "NMC", warranty: "8 yil / 160.000 km", cd: 0.3 },
@@ -184,24 +188,33 @@ export default function HesaplaPage() {
   const [chargeType, setChargeType] = useState<"home" | "AC" | "DC">("DC");
   const [gasLPer100km, setGasLPer100km] = useState(7.0);
   const [fuelType, setFuelType] = useState<"benzin" | "motorin">("benzin");
-  const [fuelPrices, setFuelPrices] = useState({ benzin: 62.60, motorin: 77.47 });
+  const [fuelPrices, setFuelPrices] = useState({ benzin: 77.40, motorin: 89.20 });
   const [fuelLoading, setFuelLoading] = useState(true);
+  const [fuelStatus, setFuelStatus] = useState<string | null>(null);
   const [cheapestAC, setCheapestAC] = useState<{ price: number; name: string } | null>(null);
   const [cheapestDC, setCheapestDC] = useState<{ price: number; name: string } | null>(null);
 
   const vehicle = VEHICLES[vehicleIdx];
 
+  const loadFuelPrices = async (refresh = false) => {
+    setFuelLoading(true);
+    try {
+      const res = await fetch(refresh ? "/api/akaryakit?yenile=1" : "/api/akaryakit");
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error);
+      setFuelPrices({ benzin: data.benzin, motorin: data.motorin });
+      const time = new Date(data.updatedAt).toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" });
+      setFuelStatus(`Petrol Ofisi - İstanbul Avrupa (${time})`);
+    } catch {
+      setFuelStatus("Güncel fiyat alınamadı, gösterilen değer eski olabilir");
+    } finally {
+      setFuelLoading(false);
+    }
+  };
+
   // Fetch fuel prices + operator prices
   useEffect(() => {
-    fetch("/api/akaryakit")
-      .then((r) => r.json())
-      .then((data) => {
-        if (data.benzin && data.motorin) {
-          setFuelPrices({ benzin: data.benzin, motorin: data.motorin });
-        }
-      })
-      .catch(() => {})
-      .finally(() => setFuelLoading(false));
+    loadFuelPrices();
 
     fetch("/api/fiyatlar")
       .then((r) => r.json())
@@ -443,7 +456,15 @@ export default function HesaplaPage() {
                 <span className="text-xs text-primary font-bold tabular-nums">{gasPricePerL.toFixed(2)} TL/L</span>
               </div>
               <div className="text-[10px] text-muted-foreground/50">
-                {fuelLoading ? "Yükleniyor..." : "Petrol Ofisi - Istanbul Avrupa"}
+                {fuelLoading ? "Yükleniyor..." : fuelStatus}
+                <button
+                  type="button"
+                  onClick={() => loadFuelPrices(true)}
+                  disabled={fuelLoading}
+                  className="ml-2 text-primary font-semibold hover:underline disabled:opacity-50"
+                >
+                  &#8635; Güncelle
+                </button>
               </div>
             </div>
 
